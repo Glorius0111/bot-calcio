@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CineFeed — Fire TV / Android TV</title>
+  <meta name="color-scheme" content="dark">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#eef1f6;
+      background:radial-gradient(1200px 500px at 20% -10%,#1c2b4a 0%,#0f1115 55%) fixed,#0f1115}
+    .wrap{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+    h1{font-size:34px;margin:0 0 8px;letter-spacing:.3px}
+    h1 .g{color:#e8c96a}
+    .sub{color:#9aa6b8;font-size:17px;margin-bottom:36px}
+    .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;
+      background:#22c55e;color:#04140a;margin:6px 8px 6px 0;font-size:17px}
+    .btn.alt{background:#1e293b;color:#eef1f6;border:1px solid #334155}
+    h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#e8c96a;margin:38px 0 12px}
+    ol{line-height:1.8;color:#c7d0dd;padding-left:20px}
+    code{background:#1a2332;padding:2px 6px;border-radius:6px;font-size:14px}
+    .card{background:#121a26;border:1px solid #1f2a3a;border-radius:14px;padding:20px 22px}
+    .ok{color:#22c55e;font-weight:700}
+    .muted{color:#8b98aa;font-size:14px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #1f2a3a}
+    a{color:#7dd3fc}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cine<span class="g">Feed</span></h1>
+  <div class="sub">Streaming Community senza pubblicità su <b>Fire TV</b>, <b>Android TV</b> e <b>Google TV</b>.</div>
+
+  <a class="btn" href="cinefeed.apk">Scarica APK</a>
+  <a class="btn alt" href="#install">Guida installazione</a>
+
+  <h2>Aggiornamenti automatici</h2>
+  <div class="card">
+    <p style="margin:0 0 10px">L'app carica la logica da <code>patch.js</code> ad ogni avvio.
+    Aggiorniamo quel file su GitHub e <b>tutte le TV si aggiornano da sole</b>, senza reinstallare l'APK.</p>
+    <p class="muted" style="margin:0">Versione app: <span id="ver">3.32</span> · Patch remoto: <span id="patch">v1</span></p>
+  </div>
+
+  <h2 id="install">Installazione</h2>
+  <ol>
+    <li>Sulla TV/stick abilita <b>Opzioni sviluppatore → Debug ADB</b>.</li>
+    <li>Apri questa pagina dal browser della TV e premi <b>Scarica APK</b>.</li>
+    <li>Consenti l'installazione da app sconosciute e installa.</li>
+    <li>Apri <b>Streaming Community</b> e fai login.</li>
+  </ol>
+
+  <h2>Da PC (ADB)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Comando</th><th>Uso</th></tr>
+      <tr><td><code>adb connect IP:5555</code></td><td>Collega la TV</td></tr>
+      <tr><td><code>adb install -r cinefeed.apk</code></td><td>Installa / aggiorna</td></tr>
+      <tr><td><code>adb shell am start -n com.cinefeed.tv/.ui.MainActivity</code></td><td>Avvia l'app</td></tr>
+    </table>
+  </div>
+</div>
+<script>
+  fetch('patch.js').then(r=>r.text()).then(t=>{
+    const m=t.match(/VERSION\s*=\s*'([^']+)'/);
+    if(m) document.getElementById('patch').textContent='v'+m[1];
+  }).catch(()=>{});
+</script>
+</body>
+</html>
