@@ -32,6 +32,7 @@ jobs:
         run: |
           rm -rf docs
           mkdir docs
+          cp -R cinefeed docs/cinefeed 2>/dev/null || true
           cp bot_calcio360/reports_auto/_report.html docs/index.html
           cp bot_calcio360/reports_auto/*.txt docs/ 2>/dev/null || true
       - name: Commit e push

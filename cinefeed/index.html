@@ -20,11 +20,11 @@
     ol{line-height:1.8;color:#c7d0dd;padding-left:20px}
     code{background:#1a2332;padding:2px 6px;border-radius:6px;font-size:14px}
     .card{background:#121a26;border:1px solid #1f2a3a;border-radius:14px;padding:20px 22px}
-    .ok{color:#22c55e;font-weight:700}
     .muted{color:#8b98aa;font-size:14px}
     table{width:100%;border-collapse:collapse;font-size:14px}
     td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #1f2a3a}
     a{color:#7dd3fc}
+    .row{display:flex;flex-wrap:wrap;gap:10px}
   </style>
 </head>
 <body>
@@ -32,17 +32,19 @@
   <h1>Cine<span class="g">Feed</span></h1>
   <div class="sub">Streaming Community senza pubblicità su <b>Fire TV</b>, <b>Android TV</b> e <b>Google TV</b>.</div>
 
-  <a class="btn" href="cinefeed.apk">Scarica APK</a>
-  <a class="btn alt" href="#install">Guida installazione</a>
+  <div class="row">
+    <a class="btn" href="https://github.com/Glorius0111/bot-calcio/releases/latest/download/cinefeed.apk">Scarica APK</a>
+    <a class="btn alt" href="https://github.com/Glorius0111/bot-calcio/releases/latest">Tutte le versioni</a>
+  </div>
 
   <h2>Aggiornamenti automatici</h2>
   <div class="card">
-    <p style="margin:0 0 10px">L'app carica la logica da <code>patch.js</code> ad ogni avvio.
-    Aggiorniamo quel file su GitHub e <b>tutte le TV si aggiornano da sole</b>, senza reinstallare l'APK.</p>
-    <p class="muted" style="margin:0">Versione app: <span id="ver">3.32</span> · Patch remoto: <span id="patch">v1</span></p>
+    <p style="margin:0 0 10px">L'app scarica <code>patch.js</code> dal canale di aggiornamento ad ogni avvio.
+    Aggiornando quel file <b>tutte le TV cambiano comportamento da sole</b>, senza reinstallare l'APK.</p>
+    <p class="muted" style="margin:0">Canale: <code>releases/latest/download/patch.js</code></p>
   </div>
 
-  <h2 id="install">Installazione</h2>
+  <h2>Installazione</h2>
   <ol>
     <li>Sulla TV/stick abilita <b>Opzioni sviluppatore → Debug ADB</b>.</li>
     <li>Apri questa pagina dal browser della TV e premi <b>Scarica APK</b>.</li>
@@ -60,11 +62,5 @@
     </table>
   </div>
 </div>
-<script>
-  fetch('patch.js').then(r=>r.text()).then(t=>{
-    const m=t.match(/VERSION\s*=\s*'([^']+)'/);
-    if(m) document.getElementById('patch').textContent='v'+m[1];
-  }).catch(()=>{});
-</script>
 </body>
 </html>
