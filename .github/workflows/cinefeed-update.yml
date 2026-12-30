@@ -1,0 +1,45 @@
+name: "CineFeed auto-update"
+
+on:
+  push:
+    paths:
+      - "cinefeed/patch.js"
+      - "cinefeed/index.html"
+      - "cinefeed/cinefeed.apk"
+      - "cinefeed/inject/**"
+      - "cinefeed/proxy/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aggiorna docs/cinefeed (GitHub Pages)
+        run: |
+          mkdir -p docs/cinefeed
+          cp -f cinefeed/index.html docs/cinefeed/index.html
+          cp -f cinefeed/patch.js docs/cinefeed/patch.js
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/cinefeed
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna CineFeed (auto)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
+
+      - name: Pubblica patch.js sulla release più recente (Fire TV)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release view --json tagName -q .tagName)
+          echo "Release: $TAG"
+          gh release upload "$TAG" cinefeed/patch.js --clobber
+          if [ -f cinefeed/cinefeed.apk ]; then
+            gh release upload "$TAG" cinefeed/cinefeed.apk --clobber
+          fi

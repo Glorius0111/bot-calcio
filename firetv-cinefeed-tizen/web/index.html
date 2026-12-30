@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streaming Community</title>
+<style>
+html,body{margin:0;padding:0;height:100%;width:100%;background:#070707;overflow:hidden;color:#fff;font-family:sans-serif}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;gap:24px;align-items:center;justify-content:center;z-index:0}
+#splash img{width:220px;opacity:.9}#splash p{opacity:.6;font-size:20px}
+</style></head>
+<body>
+<div id="splash"><img src="icon.png" alt="Streaming Community"><p>Caricamento StreamingCommunity…</p></div>
+<iframe id="f" tabindex="0" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:#070707"
+  src="https://cinefeed.107-173-7-206.sslip.io/it"></iframe>
+<script>
+var f=document.getElementById('f');
+var splash=document.getElementById('splash');
+f.addEventListener('load', function(){ splash.style.display='none'; try{ f.focus(); }catch(e){} });
+function focusIframe(){ try{ f.focus(); f.contentWindow.focus(); }catch(e){} }
+setTimeout(focusIframe, 1500);
+setInterval(focusIframe, 3000);
+// Tasti del telecomando: se arrivano alla pagina esterna li inoltriamo all'iframe.
+var KEYMAP={37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',13:'Enter',
+            10009:'Back',461:'Back',27:'Back',415:'Play',19:'Pause',10252:'PlayPause'};
+var KEYNAMES={ArrowLeft:'ArrowLeft',ArrowUp:'ArrowUp',ArrowRight:'ArrowRight',ArrowDown:'ArrowDown',
+              Enter:'Enter',Back:'Back',XF86Back:'Back',BrowserBack:'Back',GoBack:'Back'};
+document.addEventListener('keydown', function(e){
+  var k = KEYMAP[e.keyCode] || KEYNAMES[e.key];
+  if (!k) return;
+  e.preventDefault(); e.stopPropagation();
+  try { f.contentWindow.postMessage({cfKey:k}, '*'); } catch(err){}
+}, true);
+// Uscita completa richiesta dal sito (pagina interna).
+window.addEventListener('message', function(e){
+  if (!e || !e.data || e.data.cf !== 'exit') return;
+  try { tizen.application.getCurrentApplication().exit(); } catch(err){}
+});
+window.addEventListener('tizenhwkey', function(e){
+  if (!e || e.keyName !== 'back') return;
+  try { f.contentWindow.postMessage({cfKey:'Back'}, '*'); } catch(err){}
+});
+</script>
+</body></html>

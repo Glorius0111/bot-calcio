@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://cinefeed3.tizen" version="3.33.0" viewmodes="maximized">
+  <tizen:application id="CineFeed01.CineFeed" package="CineFeed01" required_version="2.3"/>
+  <content src="index.html"/>
+  <feature name="http://tizen.org/feature/screen.size.all"/>
+  <icon src="icon.png"/>
+  <name>StreamingCommunity</name>
+  <tizen:profile name="tv"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"/>
+  <tizen:metadata key="http://samsung.com/tv/metadata/use.uwe" value="true"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+  <access origin="*" subdomains="true"/>
+  <tizen:allow-navigation>* 127.0.0.1 127.0.0.1:8099 localhost localhost:8099 192.168.1.22 192.168.1.22:8099 cinefeed.107-173-7-206.sslip.io https://cinefeed.107-173-7-206.sslip.io</tizen:allow-navigation>
+  <tizen:content-security-policy>default-src * 'self' data: blob: 'unsafe-inline' 'unsafe-eval'</tizen:content-security-policy>
+</widget>
