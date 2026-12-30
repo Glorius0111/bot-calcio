@@ -6,10 +6,13 @@
  * fare commit/push: nessun APK da reinstallare.
  *
  * URL usato dall'app:
- *   https://glorius0111.github.io/bot-calcio/cinefeed/patch.js
+ *   https://github.com/Glorius0111/bot-calcio/releases/latest/download/patch.js
+ *
+ * Pubblicazione automatica: .github/workflows/cinefeed-update.yml
+ * aggiorna release e docs/cinefeed/ ad ogni push su cinefeed/patch.js.
  */
 (function () {
-  var VERSION = '1';
+  var VERSION = '2';
   if (window.__CF_PATCH_VER__ === VERSION) return;
   window.__CF_PATCH_VER__ = VERSION;
 
